@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-deadlock-cycle-detector"
+version = "0.1.0"
+description = "Detects circular task delegations, resource wait-for deadlocks, and ping-pong handoff loops in multi-agent swarms via Tarjan SCC analysis"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+agent-deadlock-cycle-detector = "agent_deadlock_cycle_detector.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_deadlock_cycle_detector*"]
